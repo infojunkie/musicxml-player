@@ -10,11 +10,8 @@ jobs:
     strategy:
       matrix:
         node-version: [22, 24, 26]
-        python-version: [3.8]
 
     steps:
-    - name: Install dependencies
-      run: sudo apt-get update && sudo apt-get install libxml2-utils
     - uses: actions/checkout@v2
       with:
         submodules: true
@@ -22,10 +19,6 @@ jobs:
       uses: actions/setup-node@v1
       with:
         node-version: ${{ matrix.node-version }}
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
-      with:
-        python-version: ${{ matrix.python-version }}
     - run: npm install && npm run build
     - run: npm test
       env:
