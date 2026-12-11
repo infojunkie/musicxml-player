@@ -11,10 +11,10 @@ import { PlayerOptions } from './Player';
  */
 export declare class FetchConverter implements IMIDIConverter {
     protected _midiOrUri: ArrayBuffer | string;
-    protected _timemapOrUri?: string | MeasureTimemap | undefined;
+    protected _timemapOrUri?: (MeasureTimemap | string) | undefined;
     protected _timemap?: MeasureTimemap;
     protected _midi?: ArrayBuffer;
-    constructor(_midiOrUri: ArrayBuffer | string, _timemapOrUri?: string | MeasureTimemap | undefined);
+    constructor(_midiOrUri: ArrayBuffer | string, _timemapOrUri?: (MeasureTimemap | string) | undefined);
     initialize(musicXml: string, options: Required<PlayerOptions>): Promise<void>;
     get midi(): ArrayBuffer;
     get timemap(): MeasureTimemap;

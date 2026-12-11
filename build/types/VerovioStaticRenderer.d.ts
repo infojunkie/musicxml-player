@@ -1,5 +1,5 @@
+import type { TimeMapEntry } from 'verovio';
 import { ISheetRenderer } from './interfaces/ISheetRenderer';
-import { TimeMapEntryFixed } from './VerovioTypes';
 import { VerovioRendererBase } from './VerovioRendererBase';
 import { type MeasureIndex, type MillisecsTimestamp, type PlayerOptions } from './Player';
 /**
@@ -9,8 +9,8 @@ import { type MeasureIndex, type MillisecsTimestamp, type PlayerOptions } from '
  */
 export declare class VerovioStaticRenderer extends VerovioRendererBase implements ISheetRenderer {
     protected _svgOrUris: Array<ArrayBuffer | string>;
-    protected _eventsOrUri: TimeMapEntryFixed[] | string;
-    constructor(_svgOrUris: Array<ArrayBuffer | string>, _eventsOrUri: TimeMapEntryFixed[] | string);
+    protected _eventsOrUri: TimeMapEntry[] | string;
+    constructor(_svgOrUris: Array<ArrayBuffer | string>, _eventsOrUri: TimeMapEntry[] | string);
     destroy(): void;
     initialize(container: HTMLElement, _musicXml: string, options: PlayerOptions): Promise<void>;
     moveTo(index: MeasureIndex, start: MillisecsTimestamp, offset: MillisecsTimestamp, duration?: MillisecsTimestamp): void;

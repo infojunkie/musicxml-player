@@ -22,7 +22,7 @@ vi.mock('spessasynth_core', () => {
     timeDivision: 480,
     tracks: [
       {
-        pushEvent: vi.fn(),
+        pushEvents: vi.fn(),
       },
     ],
     flush: vi.fn(),
@@ -35,8 +35,8 @@ vi.mock('spessasynth_core', () => {
         fromArrayBuffer: vi.fn(() => mockBasicMIDI),
       },
     ),
-    MIDIMessageTypes: {
-      controllerChange: 0xb0,
+    MIDIMessage: {
+      controllerChange: vi.fn(() => ({})),
     },
   };
 });
@@ -59,6 +59,8 @@ vi.mock('spessasynth_lib', () => {
 
   const mockSequencer = {
     connectMIDIOutput: vi.fn(),
+    disconnectMIDIOutput: vi.fn(),
+    externalMIDIPlayback: false,
     loadNewSongList: vi.fn(),
     play: vi.fn(),
     pause: vi.fn(),
@@ -398,13 +400,23 @@ describe('Player', () => {
         }).not.toThrow();
       });
 
-      it('sets MIDI output', () => {
+      it('connects and disconnects the MIDI output', async () => {
+        const { Sequencer } = await import('spessasynth_lib');
+        const sequencer = (Sequencer as any).mock.results[0].value;
         const mockOutput = {} as WebMidi.MIDIOutput;
 
-        // Test that the setter doesn't throw
         expect(() => {
           player.output = mockOutput;
         }).not.toThrow();
+        expect(sequencer.connectMIDIOutput).toHaveBeenCalledWith(mockOutput);
+        expect(sequencer.externalMIDIPlayback).toBe(true);
+
+        // Setting undefined means internal synth: disconnect the port.
+        expect(() => {
+          player.output = undefined;
+        }).not.toThrow();
+        expect(sequencer.disconnectMIDIOutput).toHaveBeenCalledWith(mockOutput);
+        expect(sequencer.externalMIDIPlayback).toBe(false);
       });
     });
 

@@ -1,4 +1,3 @@
-/// <reference types="webmidi" />
 import type { IMIDIConverter } from './interfaces/IMIDIConverter';
 import type { ISheetRenderer } from './interfaces/ISheetRenderer';
 import type { IXSLTProcessor } from './interfaces/IXSLTProcessor';
@@ -114,6 +113,7 @@ export declare class Player {
     protected _state: PlayerState;
     protected _abortController: AbortController;
     protected _audioNode?: AudioNode;
+    protected _output?: WebMidi.MIDIOutput | undefined;
     protected constructor(_options: Required<PlayerOptions>, _sheet: HTMLElement, _parseResult: MusicXmlParseResult, _musicXml: string, _synthesizer: Synthetizer, _context: AudioContext);
     /**
      * Destroy the instance by freeing all resources and disconnecting observers.

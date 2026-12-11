@@ -1,9 +1,9 @@
 import pkg from '../package.json';
+import type { TimeMapEntry } from 'verovio';
 import type {
   IMIDIConverter,
   MeasureTimemap,
 } from './interfaces/IMIDIConverter';
-import type { TimeMapEntryFixed } from './VerovioTypes';
 import { PlayerOptions } from './Player';
 import { VerovioConverterBase } from './VerovioConverterBase';
 import { assertIsDefined, fetish, parseMusicXmlTimemap } from './helpers';
@@ -22,7 +22,7 @@ export class VerovioStaticConverter
 
   constructor(
     protected _midiOrUri: ArrayBuffer | string,
-    protected _timemapOrUri?: TimeMapEntryFixed[] | string,
+    protected _timemapOrUri?: TimeMapEntry[] | string,
   ) {
     super();
   }

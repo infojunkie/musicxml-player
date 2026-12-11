@@ -3,10 +3,9 @@ import pkg_lock from '../package-lock.json';
 import type { IMIDIConverter } from './interfaces/IMIDIConverter';
 import type { ISheetRenderer } from './interfaces/ISheetRenderer';
 import type { IXSLTProcessor } from './interfaces/IXSLTProcessor';
-import { BasicMIDI } from 'spessasynth_core';
+import { BasicMIDI, MIDIMessage } from 'spessasynth_core';
 import { SaxonJSProcessor } from './SaxonJSProcessor';
 import { WorkletSynthesizer as Synthetizer, Sequencer } from 'spessasynth_lib';
-import { MIDIMessageTypes } from 'spessasynth_core';
 import {
   binarySearch,
   parseMusicXml,
@@ -203,6 +202,7 @@ export class Player {
   protected _state: PlayerState;
   protected _abortController: AbortController;
   protected _audioNode?: AudioNode;
+  protected _output?: WebMidi.MIDIOutput | undefined;
 
   protected constructor(
     protected _options: Required<PlayerOptions>,
@@ -220,9 +220,7 @@ export class Player {
     this._midi = Player._adjustMidiDuration(this._options.converter);
     this._duration = this._midi.duration * 1000;
     this._sequencer = new Sequencer(this._synthesizer);
-    if (this._options.output) {
-      this._sequencer.connectMIDIOutput(this._options.output);
-    }
+    this.output = this._options.output ?? undefined;
     this._sequencer.loadNewSongList([{ binary: this._midi.writeMIDI() }]);
 
     // Initialize the playback options.
@@ -462,7 +460,17 @@ export class Player {
    * MIDI output. A value of undefined means internal synth.
    */
   set output(output: WebMidi.MIDIOutput | undefined) {
-    this._sequencer.connectMIDIOutput(output);
+    if (this._output === output) {
+      return;
+    }
+    if (this._output) {
+      this._sequencer.disconnectMIDIOutput(this._output);
+    }
+    this._output = output;
+    if (output) {
+      this._sequencer.connectMIDIOutput(output);
+    }
+    this._sequencer.externalMIDIPlayback = output !== undefined;
   }
 
   /**
@@ -481,11 +489,7 @@ export class Player {
     const ticks = Math.round(
       duration / (60000 / midi.tempoChanges[0].tempo / midi.timeDivision),
     );
-    midi.tracks[0].pushEvent({
-      ticks,
-      statusByte: MIDIMessageTypes.controllerChange,
-      data: new Uint8Array([50, 0]),
-    });
+    midi.tracks[0].pushEvents(MIDIMessage.controllerChange(ticks, 0, 50, 0));
     midi.flush();
     return midi;
   }

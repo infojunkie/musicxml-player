@@ -1,12 +1,12 @@
+import type { TimeMapEntry } from 'verovio';
 import { MeasureTimemap } from './interfaces/IMIDIConverter';
-import { TimeMapEntryFixed } from './VerovioTypes';
 import { assertIsDefined } from './helpers';
 
 export class VerovioConverterBase {
   /**
    * Parse a Verovio timemap into our timemap.
    */
-  protected static _parseTimemap(entries: TimeMapEntryFixed[]): MeasureTimemap {
+  protected static _parseTimemap(entries: TimeMapEntry[]): MeasureTimemap {
     const timemap: MeasureTimemap = [];
     const rendmap: Record<string, number> = {};
     let tstamp = 0;

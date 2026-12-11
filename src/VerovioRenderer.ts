@@ -1,9 +1,9 @@
 import createVerovioModule from 'verovio/wasm';
+import type { VerovioOptions } from 'verovio';
+import { VerovioToolkit } from 'verovio/esm';
 import type { ISheetRenderer } from './interfaces/ISheetRenderer';
 import type { MeasureIndex, MillisecsTimestamp, PlayerOptions } from './Player';
-import { VerovioOptionsFixed, VerovioToolkitFixed } from './VerovioTypes';
 import { VerovioRendererBase } from './VerovioRendererBase';
-import { VerovioToolkit } from 'verovio/esm';
 import { assertIsDefined } from './helpers';
 
 /**
@@ -15,10 +15,10 @@ export class VerovioRenderer
   extends VerovioRendererBase
   implements ISheetRenderer
 {
-  protected _vrv?: VerovioToolkitFixed;
-  protected _vrvOptions: VerovioOptionsFixed = {};
+  protected _vrv?: VerovioToolkit;
+  protected _vrvOptions: VerovioOptions = {};
 
-  constructor(vrvOptions?: VerovioOptionsFixed) {
+  constructor(vrvOptions?: VerovioOptions) {
     super();
     this._vrvOptions = { ...vrvOptions };
   }
@@ -52,7 +52,7 @@ export class VerovioRenderer
 
     // Create the Verovio toolkit.
     const VerovioModule = await createVerovioModule();
-    this._vrv = <VerovioToolkitFixed>new VerovioToolkit(VerovioModule);
+    this._vrv = new VerovioToolkit(VerovioModule);
     if (!this._vrv.loadData(musicXml)) {
       throw new Error(`[VerovioRenderer.initialize] Failed to load MusicXML.`);
     }

@@ -1,5 +1,5 @@
+import type { TimeMapEntry } from 'verovio';
 import type { IMIDIConverter, MeasureTimemap } from './interfaces/IMIDIConverter';
-import type { TimeMapEntryFixed } from './VerovioTypes';
 import { PlayerOptions } from './Player';
 import { VerovioConverterBase } from './VerovioConverterBase';
 /**
@@ -9,10 +9,10 @@ import { VerovioConverterBase } from './VerovioConverterBase';
  */
 export declare class VerovioStaticConverter extends VerovioConverterBase implements IMIDIConverter {
     protected _midiOrUri: ArrayBuffer | string;
-    protected _timemapOrUri?: string | TimeMapEntryFixed[] | undefined;
+    protected _timemapOrUri?: TimeMapEntry[] | string | undefined;
     protected _timemap?: MeasureTimemap;
     protected _midi?: ArrayBuffer;
-    constructor(_midiOrUri: ArrayBuffer | string, _timemapOrUri?: string | TimeMapEntryFixed[] | undefined);
+    constructor(_midiOrUri: ArrayBuffer | string, _timemapOrUri?: TimeMapEntry[] | string | undefined);
     initialize(musicXml: string, options: Required<PlayerOptions>): Promise<void>;
     get midi(): ArrayBuffer;
     get timemap(): MeasureTimemap;

@@ -1,13 +1,13 @@
 import createVerovioModule from 'verovio/wasm';
+import type { VerovioOptions } from 'verovio';
+import { VerovioToolkit } from 'verovio/esm';
 import type {
   IMIDIConverter,
   MeasureTimemap,
 } from './interfaces/IMIDIConverter';
-import type { VerovioOptionsFixed, VerovioToolkitFixed } from './VerovioTypes';
 import { VerovioConverterBase } from './VerovioConverterBase';
 import { assertIsDefined, atoab } from './helpers';
 import type { PlayerOptions } from './Player';
-import { VerovioToolkit } from 'verovio/esm';
 
 /**
  * Implementation of IMIDIConverter that uses Verovio to convert a MusicXML file to MIDI and timemap.
@@ -18,12 +18,12 @@ export class VerovioConverter
   extends VerovioConverterBase
   implements IMIDIConverter
 {
-  protected _vrv?: VerovioToolkitFixed;
+  protected _vrv?: VerovioToolkit;
   protected _timemap: MeasureTimemap = [];
   protected _midi?: ArrayBuffer;
-  protected _vrvOptions: VerovioOptionsFixed;
+  protected _vrvOptions: VerovioOptions;
 
-  constructor(vrvOptions?: VerovioOptionsFixed) {
+  constructor(vrvOptions?: VerovioOptions) {
     super();
     this._vrvOptions = {
       ...{
@@ -40,7 +40,7 @@ export class VerovioConverter
   ): Promise<void> {
     // Create Verovio toolkit and load MusicXML.
     const VerovioModule = await createVerovioModule();
-    this._vrv = <VerovioToolkitFixed>new VerovioToolkit(VerovioModule);
+    this._vrv = new VerovioToolkit(VerovioModule);
     this._vrv.setOptions(this._vrvOptions);
     if (!this._vrv.loadData(musicXml)) {
       throw new Error(`[VerovioConverter.initialize] Failed to load MusicXML.`);

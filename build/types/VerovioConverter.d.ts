@@ -1,5 +1,6 @@
+import type { VerovioOptions } from 'verovio';
+import { VerovioToolkit } from 'verovio/esm';
 import type { IMIDIConverter, MeasureTimemap } from './interfaces/IMIDIConverter';
-import type { VerovioOptionsFixed, VerovioToolkitFixed } from './VerovioTypes';
 import { VerovioConverterBase } from './VerovioConverterBase';
 import type { PlayerOptions } from './Player';
 /**
@@ -8,11 +9,11 @@ import type { PlayerOptions } from './Player';
  * @see https://book.verovio.org/toolkit-reference/toolkit-methods.html#rendertotimemap
  */
 export declare class VerovioConverter extends VerovioConverterBase implements IMIDIConverter {
-    protected _vrv?: VerovioToolkitFixed;
+    protected _vrv?: VerovioToolkit;
     protected _timemap: MeasureTimemap;
     protected _midi?: ArrayBuffer;
-    protected _vrvOptions: VerovioOptionsFixed;
-    constructor(vrvOptions?: VerovioOptionsFixed);
+    protected _vrvOptions: VerovioOptions;
+    constructor(vrvOptions?: VerovioOptions);
     initialize(musicXml: string, _vrvOptions: Required<PlayerOptions>): Promise<void>;
     get midi(): ArrayBuffer;
     get timemap(): MeasureTimemap;

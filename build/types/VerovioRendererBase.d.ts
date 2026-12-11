@@ -1,5 +1,5 @@
 import type { MeasureIndex, MillisecsTimestamp, Player, PlayerOptions } from './Player';
-import type { TimeMapEntryFixed } from './VerovioTypes';
+import type { TimeMapEntry } from 'verovio';
 import { Cursor } from './Cursor';
 import { MeasureTimemapEntry } from './interfaces/IMIDIConverter';
 export declare class VerovioRendererBase {
@@ -9,7 +9,7 @@ export declare class VerovioRendererBase {
     protected _cursor: Cursor;
     protected _cursorOffset?: number;
     protected _svgs: string[];
-    protected _events?: (TimeMapEntryFixed & {
+    protected _events?: (TimeMapEntry & {
         measureEntry: number;
         rectNotes: DOMRect[];
         notesOn: string[];
@@ -35,7 +35,7 @@ export declare class VerovioRendererBase {
     protected _currentEventEntry: number;
     protected _currentScrollOffset?: number;
     constructor();
-    protected _recalculate(timemap: TimeMapEntryFixed[], svgs: string[]): void;
+    protected _recalculate(timemap: TimeMapEntry[], svgs: string[]): void;
     protected _refresh(): void;
     protected _move(index: MeasureIndex, start: MillisecsTimestamp, offset: MillisecsTimestamp, duration?: MillisecsTimestamp): void;
 }

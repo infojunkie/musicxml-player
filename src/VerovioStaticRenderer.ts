@@ -1,6 +1,6 @@
 import pkg from '../package.json';
+import type { TimeMapEntry } from 'verovio';
 import { ISheetRenderer } from './interfaces/ISheetRenderer';
-import { TimeMapEntryFixed } from './VerovioTypes';
 import { VerovioRendererBase } from './VerovioRendererBase';
 import {
   type MeasureIndex,
@@ -20,7 +20,7 @@ export class VerovioStaticRenderer
 {
   constructor(
     protected _svgOrUris: Array<ArrayBuffer | string>,
-    protected _eventsOrUri: TimeMapEntryFixed[] | string,
+    protected _eventsOrUri: TimeMapEntry[] | string,
   ) {
     super();
   }

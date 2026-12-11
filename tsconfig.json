@@ -7,7 +7,10 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "isolatedModules": false,
-    "moduleResolution": "node",
+    // "bundler" honors the "exports" map of dependencies (e.g. verovio's
+    // included type definitions for its "verovio/esm" and "verovio/wasm"
+    // subpaths), while still allowing extensionless relative imports.
+    "moduleResolution": "bundler",
     "resolveJsonModule": false,
     // Strictness and quality settings.
     "alwaysStrict": true,

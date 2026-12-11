@@ -103,7 +103,7 @@ export const createMockBasicMIDI = () => {
     timeDivision: 480,
     tracks: [
       {
-        pushEvent: vi.fn(),
+        pushEvents: vi.fn(),
       },
     ],
     flush: vi.fn(),
@@ -116,8 +116,8 @@ export const createMockBasicMIDI = () => {
         fromArrayBuffer: vi.fn(() => mockBasicMIDI),
       },
     ),
-    MIDIMessageTypes: {
-      controllerChange: 0xb0,
+    MIDIMessage: {
+      controllerChange: vi.fn(() => ({})),
     },
   };
 };
@@ -126,6 +126,8 @@ export const createMockBasicMIDI = () => {
 export const createMockSpessaSynthLib = () => {
   const mockSequencer = {
     connectMIDIOutput: vi.fn(),
+    disconnectMIDIOutput: vi.fn(),
+    externalMIDIPlayback: false,
     loadNewSongList: vi.fn(),
     play: vi.fn(),
     pause: vi.fn(),

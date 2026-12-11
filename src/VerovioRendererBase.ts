@@ -4,7 +4,7 @@ import type {
   Player,
   PlayerOptions,
 } from './Player';
-import type { TimeMapEntryFixed } from './VerovioTypes';
+import type { TimeMapEntry } from 'verovio';
 import { Cursor } from './Cursor';
 import { MeasureTimemapEntry } from './interfaces/IMIDIConverter';
 import { assertIsDefined } from './helpers';
@@ -16,7 +16,7 @@ export class VerovioRendererBase {
   protected _cursor: Cursor;
   protected _cursorOffset?: number;
   protected _svgs: string[] = [];
-  protected _events?: (TimeMapEntryFixed & {
+  protected _events?: (TimeMapEntry & {
     measureEntry: number;
     rectNotes: DOMRect[];
     notesOn: string[];
@@ -46,11 +46,11 @@ export class VerovioRendererBase {
     this._cursor = new Cursor();
   }
 
-  protected _recalculate(timemap: TimeMapEntryFixed[], svgs: string[]) {
+  protected _recalculate(timemap: TimeMapEntry[], svgs: string[]) {
     // Initialize the Verovio state.
     assertIsDefined(this._container);
     assertIsDefined(this._options);
-    this._events = timemap.map((e: TimeMapEntryFixed) => {
+    this._events = timemap.map((e: TimeMapEntry) => {
       return { ...e, measureEntry: 0, rectNotes: [], notesOn: [] };
     });
     this._measures = [];
@@ -109,7 +109,13 @@ export class VerovioRendererBase {
       // Add each new note to the list of sounding notes.
       const measure = this._measures.last();
       [...(event.on ?? []), ...(event.restsOn ?? [])].forEach((domid) => {
-        const note = document.getElementById(domid)!;
+        const note = document.getElementById(domid);
+        // Verovio sometimes lists elements in the timemap that it did not
+        // render in the SVG (e.g. notes of a tremolo spanning measures).
+        // Skip them so the rest of the score remains playable.
+        if (!note) {
+          return;
+        }
         note.addEventListener('click', () => {
           this.player?.moveTo(
             measure.measure,
@@ -143,7 +149,11 @@ export class VerovioRendererBase {
       // Recaculate note dimensions.
       const measure = this._measures.last();
       [...(event.on ?? []), ...(event.restsOn ?? [])].forEach((domid) => {
-        const note = document.getElementById(domid)!;
+        const note = document.getElementById(domid);
+        // Skip timemap ids that Verovio did not render in the SVG.
+        if (!note) {
+          return;
+        }
         event.rectNotes.push(note.getBoundingClientRect());
       });
 
